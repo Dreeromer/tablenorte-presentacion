@@ -1,0 +1,644 @@
+<title>Tablenorte · Presentación de márgenes 2026</title>
+<style>
+  :root{
+    --bg:#F3EDE2; --surface:#FBF7F0; --card:#FFFFFF; --ink:#2A2018; --ink-2:#5B4F41;
+    --muted:#8A7C6B; --line:#E7DFD2; --line-2:#D9CFBE;
+    --venta:#B4692B; --venta-soft:#EBD9C4; --margin:#1E8A72; --margin-soft:#CFE7DE;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#14110D; --surface:#1A1611; --card:#221D17; --ink:#EFE7DA; --ink-2:#C9BDAC;
+      --muted:#9A8D7B; --line:#332D24; --line-2:#40382C;
+      --venta:#C98F4A; --venta-soft:#3A2E1F; --margin:#2A9C82; --margin-soft:#1D3B33;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#F3EDE2; --surface:#FBF7F0; --card:#FFFFFF; --ink:#2A2018; --ink-2:#5B4F41;
+    --muted:#8A7C6B; --line:#E7DFD2; --line-2:#D9CFBE;
+    --venta:#B4692B; --venta-soft:#EBD9C4; --margin:#1E8A72; --margin-soft:#CFE7DE;
+  }
+  :root[data-theme="dark"]{
+    --bg:#14110D; --surface:#1A1611; --card:#221D17; --ink:#EFE7DA; --ink-2:#C9BDAC;
+    --muted:#9A8D7B; --line:#332D24; --line-2:#40382C;
+    --venta:#C98F4A; --venta-soft:#3A2E1F; --margin:#2A9C82; --margin-soft:#1D3B33;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{font-variant-numeric:tabular-nums}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+
+  .deck{position:fixed;inset:0;overflow:hidden}
+  .track{display:flex;height:100%;transition:transform .5s cubic-bezier(.65,.02,.25,1)}
+  @media (prefers-reduced-motion:reduce){.track{transition:none}}
+  .slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vh,64px) clamp(24px,6vw,88px)}
+  .inner{width:100%;max-width:1040px;max-height:100%}
+
+  .eyebrow{font-size:clamp(11px,1.3vw,13px);letter-spacing:.18em;text-transform:uppercase;color:var(--venta);font-weight:700;margin:0 0 clamp(14px,2.4vh,26px)}
+  h1{font-size:clamp(30px,6vw,62px);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+  h2{font-size:clamp(24px,3.8vw,40px);line-height:1.1;margin:0 0 clamp(6px,1.4vh,14px);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+  .lead{font-size:clamp(15px,1.9vw,20px);color:var(--ink-2);line-height:1.5;margin:clamp(14px,2.4vh,24px) 0 0;max-width:60ch}
+  .sec-note{font-size:clamp(12px,1.5vw,15px);color:var(--muted);margin:0 0 clamp(16px,2.8vh,28px)}
+
+  /* cover */
+  .cover .inner{position:relative}
+  .cover .rule{width:64px;height:4px;background:var(--venta);border-radius:2px;margin:clamp(22px,4vh,40px) 0}
+  .cover .meta{display:flex;gap:clamp(20px,4vw,54px);flex-wrap:wrap;margin-top:clamp(20px,3.6vh,36px);color:var(--ink-2);font-size:clamp(13px,1.5vw,16px)}
+  .cover .meta b{display:block;color:var(--ink);font-size:clamp(17px,2.2vw,24px);font-weight:700;letter-spacing:-.01em;margin-bottom:2px}
+
+  /* KPI grid */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px)}
+  @media(max-width:780px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.6vh,26px)}
+  .tile .kl{font-size:clamp(10px,1.2vw,12.5px);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
+  .tile .kv{font-size:clamp(26px,4.4vw,44px);font-weight:700;letter-spacing:-.025em;margin:clamp(8px,1.4vh,14px) 0 4px;line-height:1}
+  .tile .kf{font-size:clamp(11.5px,1.3vw,13.5px);color:var(--ink-2);margin:0}
+
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .legend{display:flex;gap:16px;align-items:center;font-size:clamp(12px,1.4vw,14px);color:var(--ink-2)}
+  .lg{display:flex;gap:7px;align-items:center}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .chart-box{margin-top:clamp(10px,2vh,20px)}
+  svg{display:block;width:100%;height:auto}
+  text{font-family:system-ui,sans-serif}
+  .axlab{fill:var(--muted)}
+  .gridline{stroke:var(--line);stroke-width:1}
+  .baseline{stroke:var(--line-2);stroke-width:1.5}
+  .bar{fill:var(--venta)}
+  .bar.hl{fill:var(--margin)}
+  .avgline{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:5 4;opacity:.5}
+  .avglab{fill:var(--ink-2);font-weight:700}
+  .mline{fill:none;stroke:var(--margin);stroke-width:3}
+  .mdot{fill:var(--margin);stroke:var(--card);stroke-width:2.5}
+  .mdot.hl{fill:var(--venta);r:8}
+  .mval{fill:var(--ink);font-weight:700}
+  .dimlab{fill:var(--ink-2)}
+  .takeaway{margin-top:clamp(12px,2.2vh,22px);background:var(--surface);border-left:4px solid var(--venta);
+    border-radius:0 10px 10px 0;padding:clamp(12px,2vh,18px) clamp(16px,2vw,22px);font-size:clamp(13.5px,1.6vw,17px);color:var(--ink);line-height:1.45}
+  .takeaway b{color:var(--venta)}
+
+  /* finding two-col */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:clamp(14px,2.4vh,26px)}
+  @media(max-width:780px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vh,28px)}
+  .card h3{margin:0 0 10px;font-size:clamp(16px,1.9vw,21px);font-weight:700;display:flex;align-items:center;gap:10px}
+  .card p{margin:0;color:var(--ink-2);font-size:clamp(13px,1.5vw,16px);line-height:1.5}
+  .chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.03em}
+  .chip.warn{background:var(--venta-soft);color:var(--venta)}
+  .chip.ok{background:var(--margin-soft);color:var(--margin)}
+
+  /* steps / ladder */
+  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,22px);margin-top:clamp(16px,2.6vh,28px)}
+  @media(max-width:780px){.ladder{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vh,24px);position:relative;display:flex;flex-direction:column;gap:8px}
+  .step.pri{border-color:var(--venta);box-shadow:0 0 0 1px var(--venta)}
+  .step .lvl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .step h3{margin:0;font-size:clamp(15px,1.8vw,20px);font-weight:700;letter-spacing:-.01em}
+  .step p{margin:0;font-size:clamp(12.5px,1.4vw,15px);color:var(--ink-2);line-height:1.45}
+  .step .tag{margin-top:auto;font-size:11.5px;font-weight:700;color:var(--venta);text-transform:uppercase;letter-spacing:.05em}
+  .badge-rec{position:absolute;top:-11px;right:14px;background:var(--venta);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:4px 10px;border-radius:20px;text-transform:uppercase}
+  :root[data-theme="dark"] .badge-rec,@media(prefers-color-scheme:dark){.badge-rec{color:#14110D}}
+
+  ul.clean{margin:clamp(14px,2.4vh,24px) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px)}
+  ul.clean li{display:flex;gap:14px;align-items:flex-start;font-size:clamp(14px,1.7vw,18px);line-height:1.45}
+  ul.clean li .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--venta);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}
+  :root[data-theme="dark"] ul.clean li .n,@media(prefers-color-scheme:dark){ul.clean li .n{color:#14110D}}
+  ul.clean li b{color:var(--ink)}
+  ul.clean li span.t{color:var(--ink-2)}
+
+  /* closing */
+  .close .inner{text-align:left}
+  .close .big{font-size:clamp(28px,5vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+  .close .big em{font-style:normal;color:var(--venta)}
+
+  /* nav */
+  .nav{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:18px;z-index:30;
+    background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}
+  .nav>*{pointer-events:auto}
+  .arrow{background:var(--card);border:1px solid var(--line-2);color:var(--ink);width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;font-size:17px;transition:background .15s}
+  .arrow:hover{background:var(--surface)}
+  .arrow:disabled{opacity:.35;cursor:default}
+  .arrow:focus-visible{outline:2px solid var(--venta);outline-offset:2px}
+  .dots{display:flex;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line-2);border:none;padding:0;cursor:pointer;transition:transform .15s,background .15s}
+  .dot.on{background:var(--venta);transform:scale(1.35)}
+  .dot:focus-visible{outline:2px solid var(--venta);outline-offset:2px}
+  .counter{position:fixed;top:20px;right:24px;font-size:13px;color:var(--muted);font-weight:600;z-index:30}
+  .brandmark{position:fixed;top:16px;left:24px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;letter-spacing:.06em;color:var(--ink);z-index:30}
+  .brandmark span{color:var(--venta)}
+  .logo-ic{width:26px;height:26px;flex:none}
+  /* cover logo lockup */
+  .lockup{display:flex;align-items:center;gap:16px;margin:0 0 clamp(22px,4vh,40px)}
+  .lockup .lg-ic{width:clamp(44px,6vw,62px);height:clamp(44px,6vw,62px);flex:none}
+  .lockup .wm{font-size:clamp(22px,3.2vw,34px);font-weight:800;letter-spacing:.06em;line-height:1;color:var(--ink)}
+  .lockup .wm span{color:var(--venta)}
+  .lockup .wm small{display:block;font-size:clamp(10px,1.2vw,12px);font-weight:600;letter-spacing:.24em;color:var(--muted);margin-top:6px}
+  .hint{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--muted);z-index:30;transition:opacity .4s}
+
+  /* ===== App-model mockups ===== */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,30px);margin-top:clamp(16px,3vh,30px)}
+  @media(max-width:720px){.split{grid-template-columns:1fr}}
+  .persona{border-radius:18px;padding:clamp(20px,3vh,32px);border:1px solid transparent;display:flex;flex-direction:column;gap:12px}
+  .persona.seller{background:var(--venta-soft)} .persona.admin{background:var(--margin-soft)}
+  .persona-ic{width:44px;height:44px;color:var(--venta)} .persona.admin .persona-ic{color:var(--margin)}
+  .persona-ic svg{width:100%;height:100%}
+  .p-role{font-size:clamp(18px,2.4vw,26px);font-weight:800;letter-spacing:-.01em}
+  .persona p{margin:0;font-size:clamp(13px,1.6vw,17px);line-height:1.5;color:var(--ink-2)} .persona p b{color:var(--ink)}
+  .p-tag{margin-top:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .seller-tag{color:var(--venta)} .admin-tag{color:var(--margin)}
+
+  .mock-row{display:flex;gap:clamp(20px,3.5vw,52px);align-items:center;margin-top:clamp(14px,2.6vh,26px)}
+  @media(max-width:760px){.mock-row{flex-direction:column;align-items:stretch}}
+
+  .phone{width:clamp(214px,24vw,258px);background:#100d0a;border-radius:34px;padding:10px;flex:none;position:relative;box-shadow:0 22px 52px rgba(0,0,0,.30)}
+  .phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:38%;height:16px;background:#100d0a;border-radius:0 0 12px 12px;z-index:2}
+  .phone-screen{background:var(--surface);border-radius:26px;padding:22px 14px 14px;display:flex;flex-direction:column;gap:8px}
+  .app-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+  .app-logo{font-weight:800;font-size:12px;letter-spacing:.03em;color:var(--ink)} .app-logo span{color:var(--venta)}
+  .app-x{font-size:11px;color:var(--muted)}
+  .field{display:flex;flex-direction:column;gap:3px}
+  .field label{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .control{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;color:var(--ink)}
+  .control.select{display:flex;justify-content:space-between;align-items:center;border-color:var(--venta);font-weight:700}
+  .control.edit{border-color:var(--ink-2);font-weight:700}
+  .caret{color:var(--venta)}
+  .field.two{flex-direction:row;gap:8px} .field.two>div{flex:1;display:flex;flex-direction:column;gap:3px}
+  .live-card{background:var(--card);border:1px dashed var(--line-2);border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:5px;margin-top:2px}
+  .live-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2)}
+  .live-row.big{font-size:13.5px;color:var(--ink);font-weight:700;border-top:1px solid var(--line);padding-top:6px;margin-top:1px}
+  .warn-t{color:var(--venta)}
+  .alert{background:var(--venta-soft);color:var(--venta);font-size:10.5px;font-weight:700;padding:6px 8px;border-radius:7px;margin-top:2px}
+  .btn-primary{background:var(--venta);color:#fff;text-align:center;font-weight:700;padding:11px;border-radius:11px;font-size:13px;margin-top:6px}
+
+  .explain{flex:1;min-width:min(300px,100%)}
+  .explain h3{font-size:clamp(16px,2vw,22px);margin:0 0 clamp(10px,2vh,16px);font-weight:700}
+  .explain-lead{color:var(--ink-2);font-size:clamp(13px,1.5vw,16px);margin:0 0 14px;line-height:1.5}
+  .feat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(9px,1.6vh,15px)}
+  .feat li{display:flex;gap:12px;align-items:flex-start;font-size:clamp(12.5px,1.45vw,15.5px);line-height:1.42;color:var(--ink-2)}
+  .feat li b{color:var(--ink)}
+  .fk{flex:none;width:62px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--venta);background:var(--venta-soft);padding:4px 6px;border-radius:6px;text-align:center;margin-top:1px}
+
+  .login{width:clamp(238px,27vw,296px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vh,30px);display:flex;flex-direction:column;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.16);flex:none}
+  .login-ic{width:42px;height:42px;color:var(--margin);background:var(--margin-soft);border-radius:11px;padding:9px} .login-ic svg{width:100%;height:100%}
+  .login-title{font-size:16px;font-weight:800}
+  .lg-field{display:flex;flex-direction:column;gap:4px}
+  .lg-field label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .login .btn-primary{background:var(--margin)}
+  .login-foot{text-align:center;font-size:11px;color:var(--muted);margin-top:2px}
+
+  .win{width:100%;max-width:920px;margin:clamp(4px,1.2vh,12px) auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.20);max-height:82vh;display:flex;flex-direction:column}
+  .win-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .win-dots{display:flex;gap:6px} .win-dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+  .win-title{font-weight:700;font-size:13.5px} .win-user{margin-left:auto;font-size:12px;color:var(--muted)}
+  .win-body{padding:clamp(13px,2vh,20px);display:flex;flex-direction:column;gap:clamp(11px,1.8vh,16px);overflow-y:auto}
+  .dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .dk{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+  .d-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .d-val{font-size:clamp(18px,2.3vw,25px);font-weight:800;letter-spacing:-.02em;line-height:1}
+  .delta{font-size:10px;font-weight:700} .delta.up{color:var(--margin)} .delta.down{color:var(--venta)}
+  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(11px,1.6vw,18px)}
+  @media(max-width:760px){.dash-grid{grid-template-columns:1fr}.dash-kpis{grid-template-columns:repeat(2,1fr)}}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+  .panel-t{font-size:12px;font-weight:700;color:var(--ink)} .panel-t em{color:var(--muted);font-weight:600;font-style:normal;font-size:10px}
+  .panel-note{font-size:10.5px;color:var(--muted);margin-top:auto}
+  .vbars{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,14px);height:clamp(84px,13vh,124px);padding-top:4px}
+  .vb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .vb-fill{width:68%;background:var(--venta);border-radius:4px 4px 0 0;min-height:4px} .vb-fill.hot{background:var(--margin)}
+  .vb-x{font-size:10px;color:var(--muted);font-weight:600}
+  .hbars{display:flex;flex-direction:column;gap:8px}
+  .hb{display:grid;grid-template-columns:82px 1fr 42px;align-items:center;gap:8px}
+  .hb-l{font-size:11px;color:var(--ink-2)}
+  .hb-t{background:var(--line);height:9px;border-radius:5px;overflow:hidden}
+  .hb-f{display:block;height:100%;background:var(--venta);border-radius:5px} .hb-f.good{background:var(--margin)} .hb-f.low{opacity:.5}
+  .hb-v{font-size:11px;font-weight:700;text-align:right;color:var(--ink)} .good-t{color:var(--margin)} .low-t{color:var(--venta)}
+  .insight{display:flex;gap:11px;align-items:flex-start;background:var(--venta-soft);border-radius:11px;padding:12px 14px;font-size:clamp(11.5px,1.3vw,14px);line-height:1.45;color:var(--ink)}
+  .ins-ic{flex:none;width:22px;height:22px;border-radius:50%;background:var(--venta);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+
+  .flow{display:flex;align-items:stretch;gap:clamp(8px,1.4vw,16px);margin-top:clamp(18px,3vh,32px)}
+  @media(max-width:760px){.flow{flex-direction:column}}
+  .fstep{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vh,24px);display:flex;flex-direction:column;gap:8px}
+  .fstep .fn{width:30px;height:30px;border-radius:50%;background:var(--venta);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+  .fstep h3{margin:0;font-size:clamp(15px,1.8vw,19px);font-weight:700}
+  .fstep p{margin:0;font-size:clamp(12.5px,1.4vw,15px);color:var(--ink-2);line-height:1.45} .fstep p b{color:var(--ink)}
+  .farrow{align-self:center;color:var(--venta);font-size:24px;font-weight:700} @media(max-width:760px){.farrow{transform:rotate(90deg)}}
+  .close-line{margin-top:clamp(20px,3.4vh,34px);font-size:clamp(18px,2.6vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+  .close-line em{font-style:normal;color:var(--venta)}
+  @media(prefers-color-scheme:dark){.btn-primary,.ins-ic,.fstep .fn{color:#14110D}}
+  :root[data-theme="dark"] .btn-primary,:root[data-theme="dark"] .ins-ic,:root[data-theme="dark"] .fstep .fn{color:#14110D}
+  :root[data-theme="light"] .btn-primary,:root[data-theme="light"] .ins-ic,:root[data-theme="light"] .fstep .fn{color:#fff}
+
+  /* seller desktop app + leaderboard */
+  .app-win{width:clamp(320px,40vw,470px);max-height:none;flex:none;margin:0}
+  .app-win .win-title span{font-weight:800}
+  .app-body{display:flex;flex-direction:column;gap:14px;overflow:visible}
+  .app-form{display:flex;flex-direction:column;gap:9px}
+  .live-t{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .app-win .live-card{margin-top:0}
+  .app-win .btn-primary{margin-top:4px}
+
+  .board-t{font-size:12px;font-weight:700;color:var(--ink)} .board-t em{color:var(--muted);font-weight:600;font-style:normal;font-size:10.5px}
+  .board{display:flex;flex-direction:column;gap:8px}
+  .lead-row{display:grid;grid-template-columns:26px 96px 1fr 54px 56px 82px;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .lead-row.top{border-color:var(--venta);background:var(--venta-soft)}
+  .rk{width:24px;height:24px;border-radius:50%;background:var(--line-2);color:var(--ink);font-weight:800;font-size:12px;display:grid;place-items:center}
+  .lead-row.top .rk{background:var(--venta);color:#fff}
+  .lead-name{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .lead-bar{background:var(--line);height:9px;border-radius:5px;overflow:hidden}
+  .lead-fill{display:block;height:100%;background:var(--venta);border-radius:5px} .lead-fill.low{opacity:.5}
+  .lead-v{font-size:12px;font-weight:700;text-align:right;color:var(--ink)}
+  .mg-pill{font-size:11px;font-weight:700;text-align:center;padding:3px 4px;border-radius:20px;background:var(--line);color:var(--ink-2)}
+  .mg-pill.good{background:var(--margin-soft);color:var(--margin)} .mg-pill.low{background:var(--venta-soft);color:var(--venta)}
+  .flag{font-size:9.5px;font-weight:700;text-align:center;padding:3px 6px;border-radius:6px;white-space:nowrap}
+  .flag.ok{background:var(--margin-soft);color:var(--margin)} .flag.warn{background:var(--venta-soft);color:var(--venta)}
+  :root[data-theme="dark"] .lead-row.top .rk{color:#14110D} @media(prefers-color-scheme:dark){.lead-row.top .rk{color:#14110D}}
+  @media(max-width:760px){.lead-row{grid-template-columns:24px 1fr 52px 52px;gap:8px}.lead-bar,.flag{display:none}}
+</style>
+
+<div class="brandmark">
+  <svg class="logo-ic" viewBox="0 0 32 32" aria-hidden="true">
+    <rect x="4" y="7" width="24" height="5" rx="2.5" fill="var(--venta)"></rect>
+    <rect x="4" y="14" width="24" height="5" rx="2.5" fill="var(--venta)" opacity=".65"></rect>
+    <rect x="4" y="21" width="24" height="5" rx="2.5" fill="var(--venta)" opacity=".4"></rect>
+  </svg>
+  TABLE<span>NORTE</span>
+</div>
+<div class="counter"><span id="cur">1</span> / <span id="tot">8</span></div>
+
+<div class="deck">
+  <div class="track" id="track">
+
+    <!-- 1 · COVER -->
+    <section class="slide cover">
+      <div class="inner">
+        <div class="lockup">
+          <svg class="lg-ic" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="4" y="7" width="24" height="5" rx="2.5" fill="var(--venta)"></rect>
+            <rect x="4" y="14" width="24" height="5" rx="2.5" fill="var(--venta)" opacity=".65"></rect>
+            <rect x="4" y="21" width="24" height="5" rx="2.5" fill="var(--venta)" opacity=".4"></rect>
+          </svg>
+          <div class="wm">TABLE<span>NORTE</span><small>MELAMINA · CHICLAYO</small></div>
+        </div>
+        <p class="eyebrow">Reporte gerencial · 1er semestre</p>
+        <h1 class="serif">Ventas y margen bruto<br>Enero – Mayo 2026</h1>
+        <div class="rule"></div>
+        <p class="lead">19 semanas de operación en una lectura: cuánto se vendió, cuánto quedó, y la decisión que multiplica el valor del dato de aquí en adelante.</p>
+        <div class="meta">
+          <div><b>19</b>semanas analizadas</div>
+          <div><b>S/ 2.96 M</b>venta acumulada</div>
+          <div><b>22.2%</b>margen bruto promedio</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · KPIs -->
+    <section class="slide">
+      <div class="inner">
+        <p class="eyebrow">La foto en números</p>
+        <h2 class="serif">Resultados del periodo</h2>
+        <p class="sec-note">5 de enero al 16 de mayo, 2026.</p>
+        <div class="kpis" id="kpis"></div>
+      </div>
+    </section>
+
+    <!-- 4 · VENTA -->
+    <section class="slide">
+      <div class="inner">
+        <div class="chart-head">
+          <div><p class="eyebrow" style="margin-bottom:6px">Tendencia</p><h2 class="serif" style="margin:0">Venta por semana</h2></div>
+          <div class="legend"><span class="lg"><span class="sw" style="background:var(--venta)"></span>Venta S/</span></div>
+        </div>
+        <div class="chart-box"><svg id="ventaChart" viewBox="0 0 960 300" role="img" aria-label="Venta semanal"></svg></div>
+        <div class="takeaway">Arrancó fuerte (<b>S/ 263k</b> la primera semana) y se asentó en un piso de <b>S/ 100–130k</b>. La tendencia del semestre es a la baja, no plana.</div>
+      </div>
+    </section>
+
+    <!-- 5 · MARGEN -->
+    <section class="slide">
+      <div class="inner">
+        <div class="chart-head">
+          <div><p class="eyebrow" style="margin-bottom:6px">Rentabilidad</p><h2 class="serif" style="margin:0">Margen bruto semanal</h2></div>
+          <div class="legend"><span class="lg"><span class="sw" style="background:var(--margin)"></span>Margen %</span></div>
+        </div>
+        <div class="chart-box"><svg id="marginChart" viewBox="0 0 960 300" role="img" aria-label="Margen bruto semanal"></svg></div>
+        <div class="takeaway">El margen es estable en <b>~20–22%</b>… salvo <b>13-18 Abr, que saltó a 28.7%</b>. Esa semana esconde la palanca: un mix de producto más rentable que conviene repetir.</div>
+      </div>
+    </section>
+
+    <!-- 5 · CONCEPTO -->
+    <section class="slide">
+      <div class="inner">
+        <p class="eyebrow">La visión · el programa</p>
+        <h2 class="serif">Un mismo dato, dos usuarios</h2>
+        <p class="sec-note">La vendedora lo alimenta en el momento desde su computadora. El administrador lo lee el sábado. Nadie escribe a mano, nadie arma reportes.</p>
+        <div class="split">
+          <div class="persona seller">
+            <div class="persona-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><line x1="10" y1="18.5" x2="14" y2="18.5"></line></svg>
+            </div>
+            <span class="p-role">Vendedora</span>
+            <p>Registra cada venta en su <b>computadora</b>. <b>Elige el producto de una lista</b> y pone <b>el precio que negoció con el cliente</b>. Ve el margen al instante.</p>
+            <span class="p-tag seller-tag">Captura · en el momento</span>
+          </div>
+          <div class="persona admin">
+            <div class="persona-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><line x1="9" y1="21" x2="15" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <span class="p-role">Administrador</span>
+            <p>Entra con su <b>clave</b>. Cada sábado ve el <b>análisis de la semana en gráficos</b>: qué se vendió, dónde se ganó, dónde se perdió margen.</p>
+            <span class="p-tag admin-tag">Decisión · fin de semana</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · VENDEDORA -->
+    <section class="slide">
+      <div class="inner">
+        <p class="eyebrow">Pantalla 1 · Vendedora</p>
+        <h2 class="serif">Registrar una venta, sin equivocarse</h2>
+        <div class="mock-row">
+          <div class="win app-win" role="img" aria-label="Programa de registro de venta en computadora">
+            <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">TABLE<span style="color:var(--venta)">NORTE</span> · Registro de ventas</span><span class="win-user">Vendedora: Ana ▾</span></div>
+            <div class="win-body app-body">
+              <div class="app-form">
+                <div class="field"><label>Cliente</label><div class="control">Mueblería San José</div></div>
+                <div class="field"><label>Producto (SKU)</label><div class="control select">BLANCO PERFECT · 18mm<span class="caret">▾</span></div></div>
+                <div class="field two"><div><label>Cantidad</label><div class="control">12</div></div><div><label>Precio venta S/</label><div class="control edit">165.00</div></div></div>
+                <div class="btn-primary">Registrar venta</div>
+              </div>
+              <div class="live-card">
+                <span class="live-t">Cálculo automático</span>
+                <div class="live-row"><span>Costo unitario</span><b class="num">S/ 145.14</b></div>
+                <div class="live-row"><span>Tu precio</span><b class="num">S/ 165.00</b></div>
+                <div class="live-row big"><span>Margen</span><b class="num warn-t">12.0%</b></div>
+                <div class="alert">⚠ Bajo el piso sugerido (S/ 175 · 17%)</div>
+              </div>
+            </div>
+          </div>
+          <div class="explain">
+            <h3>La falencia que resuelve</h3>
+            <ul class="feat">
+              <li><span class="fk">Hoy</span><span>La vendedora fija el precio por cliente <b>a ciegas</b>: no sabe si todavía deja ganancia. A veces vende casi al costo sin darse cuenta.</span></li>
+              <li><span class="fk">Programa</span><span>Al tipear el precio, le muestra el <b>margen en vivo</b> y le <b>avisa si baja del piso</b>. Decide con el número delante.</span></li>
+              <li><span class="fk">SKU</span><span>El producto se <b>elige de lista</b>, nunca se escribe → costo siempre correcto, cero errores de tipeo.</span></li>
+              <li><span class="fk">Precio</span><span>Se queda <b>manual</b> —es variable según el cliente— pero deja de ser una apuesta.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · ADMIN ACCESO -->
+    <section class="slide">
+      <div class="inner">
+        <p class="eyebrow">Pantalla 2 · Administrador</p>
+        <h2 class="serif">Acceso con credenciales</h2>
+        <div class="mock-row">
+          <div class="login" role="img" aria-label="Ingreso del administrador">
+            <div class="login-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></div>
+            <span class="login-title">Panel del administrador</span>
+            <div class="lg-field"><label>Usuario</label><div class="control">admin@tablenorte</div></div>
+            <div class="lg-field"><label>Contraseña</label><div class="control">••••••••••</div></div>
+            <div class="btn-primary">Ingresar</div>
+            <div class="login-foot">Sábado 18 May · 7:01 p.m.</div>
+          </div>
+          <div class="explain">
+            <h3>Lo que solo él ve</h3>
+            <p class="explain-lead">La vendedora no accede aquí. Con su clave, el administrador abre la foto completa de la semana y contesta de un vistazo:</p>
+            <ul class="feat">
+              <li><span class="fk">Qué</span><span>Qué se <b>vendió más</b> y qué se movió poco.</span></li>
+              <li><span class="fk">Dónde</span><span>Dónde se <b>gana más</b> margen y dónde se <b>margina menos</b>.</span></li>
+              <li><span class="fk">Falló</span><span>Qué <b>faltó</b> y en qué <b>fallaron</b>: ventas bajo el piso, precios flojos.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · DASHBOARD -->
+    <section class="slide">
+      <div class="inner">
+        <p class="eyebrow">Pantalla 2 · el análisis del sábado</p>
+        <div class="win" role="img" aria-label="Tablero semanal del administrador">
+          <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">Resumen semanal · 11–16 May</span><span class="win-user">admin ▾</span></div>
+          <div class="win-body">
+            <div class="dash-kpis">
+              <div class="dk"><span class="d-lbl">Venta</span><span class="d-val num">S/ 179k</span><span class="delta up">▲ 19% vs. semana ant.</span></div>
+              <div class="dk"><span class="d-lbl">Utilidad</span><span class="d-val num">S/ 37k</span><span class="delta up">▲ 15%</span></div>
+              <div class="dk"><span class="d-lbl">Margen</span><span class="d-val num">20.7%</span><span class="delta down">▼ 0.7 pt</span></div>
+              <div class="dk"><span class="d-lbl">Ticket prom.</span><span class="d-val num">S/ 549</span><span class="delta up">▲ 6%</span></div>
+            </div>
+            <div class="dash-grid">
+              <div class="panel">
+                <span class="panel-t">Venta por día <em>· ilustrativo</em></span>
+                <div class="vbars">
+                  <div class="vb"><span class="vb-fill" style="height:52%"></span><span class="vb-x">Lun</span></div>
+                  <div class="vb"><span class="vb-fill" style="height:74%"></span><span class="vb-x">Mar</span></div>
+                  <div class="vb"><span class="vb-fill" style="height:66%"></span><span class="vb-x">Mié</span></div>
+                  <div class="vb"><span class="vb-fill hot" style="height:100%"></span><span class="vb-x">Jue</span></div>
+                  <div class="vb"><span class="vb-fill" style="height:90%"></span><span class="vb-x">Vie</span></div>
+                  <div class="vb"><span class="vb-fill" style="height:43%"></span><span class="vb-x">Sáb</span></div>
+                </div>
+                <span class="panel-note">Jueves concentró la venta — reforzar stock ese día.</span>
+              </div>
+              <div class="panel">
+                <span class="panel-t">Dónde se gana y dónde se margina menos</span>
+                <div class="hbars">
+                  <div class="hb"><span class="hb-l">Cantos (C.D.)</span><span class="hb-t"><span class="hb-f good" style="width:100%"></span></span><span class="hb-v good-t num">60%</span></div>
+                  <div class="hb"><span class="hb-l">MDF Blanco</span><span class="hb-t"><span class="hb-f" style="width:31%"></span></span><span class="hb-v num">19%</span></div>
+                  <div class="hb"><span class="hb-l">Blanco</span><span class="hb-t"><span class="hb-f" style="width:23%"></span></span><span class="hb-v num">14%</span></div>
+                  <div class="hb"><span class="hb-l">Blanco Perfect</span><span class="hb-t"><span class="hb-f low" style="width:22%"></span></span><span class="hb-v low-t num">13.6%</span></div>
+                  <div class="hb"><span class="hb-l">Niebla</span><span class="hb-t"><span class="hb-f low" style="width:22%"></span></span><span class="hb-v low-t num">13%</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="insight">
+              <span class="ins-ic">!</span>
+              <div><b>La alerta de la semana:</b> BLANCO PERFECT es el <b>42% de la venta</b> pero deja solo <b>13.6%</b> de margen → renegociar su precio sube el margen global. Los <b>cantos rinden 60%</b>: conviene empujarlos. <b>12 ventas</b> cerraron bajo el piso de 12%.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · ADMIN · RANKING -->
+    <section class="slide">
+      <div class="inner">
+        <p class="eyebrow">Pantalla 3 · el equipo</p>
+        <div class="win" role="img" aria-label="Ranking de vendedoras">
+          <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">Ranking de vendedoras · 11–16 May</span><span class="win-user">admin ▾</span></div>
+          <div class="win-body">
+            <span class="board-t">Quién vende más y quién cuida mejor el margen <em>· datos ilustrativos</em></span>
+            <div class="board">
+              <div class="lead-row top">
+                <span class="rk">1</span>
+                <span class="lead-name">Ana Torres</span>
+                <span class="lead-bar"><span class="lead-fill" style="width:100%"></span></span>
+                <span class="lead-v num">S/ 62k</span>
+                <span class="mg-pill good">22.4%</span>
+                <span class="flag ok">0 bajo piso</span>
+              </div>
+              <div class="lead-row">
+                <span class="rk">2</span>
+                <span class="lead-name">Rosa Díaz</span>
+                <span class="lead-bar"><span class="lead-fill" style="width:77%"></span></span>
+                <span class="lead-v num">S/ 48k</span>
+                <span class="mg-pill">19.1%</span>
+                <span class="flag warn">4 bajo piso</span>
+              </div>
+              <div class="lead-row">
+                <span class="rk">3</span>
+                <span class="lead-name">Lucía Vega</span>
+                <span class="lead-bar"><span class="lead-fill" style="width:63%"></span></span>
+                <span class="lead-v num">S/ 39k</span>
+                <span class="mg-pill good">21.8%</span>
+                <span class="flag ok">2 bajo piso</span>
+              </div>
+              <div class="lead-row">
+                <span class="rk">4</span>
+                <span class="lead-name">Marta Ruiz</span>
+                <span class="lead-bar"><span class="lead-fill low" style="width:48%"></span></span>
+                <span class="lead-v num">S/ 30k</span>
+                <span class="mg-pill low">15.2%</span>
+                <span class="flag warn">6 bajo piso</span>
+              </div>
+            </div>
+            <div class="insight">
+              <span class="ins-ic">!</span>
+              <div><b>Ana</b> lidera en venta <b>y</b> margen: es el referente. <b>Marta</b> vende bien pero cerró <b>6 ventas bajo el piso</b> (margen 15.2%) → una charla de precios sube su rentabilidad sin vender una plancha más.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · CÓMO FUNCIONA -->
+    <section class="slide">
+      <div class="inner">
+        <p class="eyebrow">Cómo funciona · de punta a punta</p>
+        <h2 class="serif">Del mostrador al análisis, solo</h2>
+        <div class="flow">
+          <div class="fstep"><span class="fn">1</span><h3>La vendedora registra</h3><p>Elige el SKU de la lista y pone su precio. La venta entra <b>en tiempo real</b>, con costo y margen ya calculados.</p></div>
+          <div class="farrow" aria-hidden="true">→</div>
+          <div class="fstep"><span class="fn">2</span><h3>El catálogo controla</h3><p>Producto y costo salen de un <b>catálogo único</b> (dólar a 3.50). Sin tipeos, sin BUSCARV roto, sin huecos.</p></div>
+          <div class="farrow" aria-hidden="true">→</div>
+          <div class="fstep"><span class="fn">3</span><h3>El sábado, el análisis</h3><p>A las <b>7:01 p.m.</b> el administrador entra y ve la semana en gráficos. Cero horas armando el reporte.</p></div>
+        </div>
+        <p class="close-line serif">De un Excel que se llena a mano a un sistema que <em>mide sin errores</em> y <em>avisa dónde está la ganancia</em>.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="hint" id="hint">← → para navegar</div>
+<nav class="nav">
+  <button class="arrow" id="prev" aria-label="Anterior">&#8249;</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="Siguiente">&#8250;</button>
+</nav>
+
+<script>
+const DATA=[
+  {s:"05-10 Ene",v:262974},{s:"12-17 Ene",v:182004},{s:"19-24 Ene",v:164796},
+  {s:"26-31 Ene",v:163214},{s:"02-07 Feb",v:136194},{s:"09-14 Feb",v:205233},
+  {s:"16-21 Feb",v:136807},{s:"23-28 Feb",v:117099},{s:"02-07 Mar",v:138307},
+  {s:"09-14 Mar",v:211870},{s:"16-21 Mar",v:115478},{s:"23-28 Mar",v:172684},
+  {s:"30Mar-04Abr",v:106646},{s:"06-11 Abr",v:173568,m:20.3},{s:"13-18 Abr",v:127800,m:28.7},
+  {s:"20-25 Abr",v:113959,m:21.7},{s:"27Abr-02May",v:97490,m:21.6},{s:"04-09 May",v:150669,m:21.4},
+  {s:"11-16 May",v:179490,m:20.7},
+];
+const MARG=[
+  {s:"06-11 Abr",m:20.3,u:35189,v:173568},{s:"13-18 Abr",m:28.7,u:36653,v:127800},
+  {s:"20-25 Abr",m:21.7,u:24757,v:113959},{s:"27Abr-02May",m:21.6,u:21023,v:97490},
+  {s:"04-09 May",m:21.4,u:32191,v:150669},{s:"11-16 May",m:20.7,u:37067,v:179490},
+];
+const SVGNS="http://www.w3.org/2000/svg";
+const fmt=n=>n.toLocaleString("es-PE");
+const el=(t,a,txt)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;};
+
+/* KPIs */
+const totV=DATA.reduce((a,d)=>a+d.v,0), avgV=totV/DATA.length;
+const totU=MARG.reduce((a,d)=>a+d.u,0), totVm=MARG.reduce((a,d)=>a+d.v,0), avgM=totU/totVm*100;
+document.getElementById("kpis").innerHTML=[
+  {kl:"Venta acumulada",kv:"S/ "+(totV/1e6).toFixed(2)+"M",kf:"19 semanas"},
+  {kl:"Promedio semanal",kv:"S/ "+fmt(Math.round(avgV/1000))+"k",kf:"venta por semana"},
+  {kl:"Utilidad bruta",kv:"S/ "+fmt(Math.round(totU/1000))+"k",kf:"6 sem. con costeo"},
+  {kl:"Margen promedio",kv:avgM.toFixed(1)+"%",kf:"abril – mayo"},
+].map(k=>`<div class="tile"><p class="kl">${k.kl}</p><p class="kv num">${k.kv}</p><p class="kf">${k.kf}</p></div>`).join("");
+
+/* Venta chart */
+(function(){
+  const W=960,H=300,mL=52,mR=14,mT=16,mB=64,iw=W-mL-mR,ih=H-mT-mB,max=280000;
+  const svg=document.getElementById("ventaChart"), y=v=>mT+ih-(v/max)*ih;
+  for(let g=0;g<=280000;g+=70000){
+    svg.appendChild(el("line",{class:"gridline",x1:mL,x2:W-mR,y1:y(g),y2:y(g)}));
+    svg.appendChild(el("text",{class:"axlab num",x:mL-8,y:y(g)+3.5,"text-anchor":"end","font-size":11},"S/"+(g/1000)+"k"));
+  }
+  svg.appendChild(el("line",{class:"baseline",x1:mL,x2:W-mR,y1:y(0),y2:y(0)}));
+  const n=DATA.length,bw=iw/n,bar=bw*0.6;
+  DATA.forEach((d,i)=>{
+    const x=mL+i*bw+(bw-bar)/2;
+    svg.appendChild(el("rect",{class:"bar"+(d.s==="13-18 Abr"?" hl":""),x,y:y(d.v),width:bar,height:Math.max(ih-(y(d.v)-mT),1),rx:3}));
+    svg.appendChild(el("text",{class:"axlab",x:x+bar/2,y:H-mB+15,"text-anchor":"end","font-size":10.5,transform:`rotate(-45 ${x+bar/2} ${H-mB+15})`},d.s));
+  });
+  svg.appendChild(el("line",{class:"avgline",x1:mL,x2:W-mR,y1:y(avgV),y2:y(avgV)}));
+  svg.appendChild(el("text",{class:"avglab num",x:W-mR,y:y(avgV)-6,"text-anchor":"end","font-size":11},"prom. S/"+fmt(Math.round(avgV))));
+})();
+
+/* Margin chart */
+(function(){
+  const W=960,H=300,mL=46,mR=22,mT=34,mB=52,iw=W-mL-mR,ih=H-mT-mB,max=32;
+  const svg=document.getElementById("marginChart"), y=v=>mT+ih-(v/max)*ih;
+  for(let g=0;g<=32;g+=8){
+    svg.appendChild(el("line",{class:"gridline",x1:mL,x2:W-mR,y1:y(g),y2:y(g)}));
+    svg.appendChild(el("text",{class:"axlab num",x:mL-8,y:y(g)+3.5,"text-anchor":"end","font-size":11},g+"%"));
+  }
+  svg.appendChild(el("line",{class:"baseline",x1:mL,x2:W-mR,y1:y(0),y2:y(0)}));
+  const n=MARG.length,step=iw/(n-1),pts=MARG.map((d,i)=>[mL+i*step,y(d.m)]);
+  svg.appendChild(el("line",{class:"avgline",x1:mL,x2:W-mR,y1:y(avgM),y2:y(avgM)}));
+  svg.appendChild(el("text",{class:"avglab num",x:mL+4,y:y(avgM)+16,"font-size":11},"prom. "+avgM.toFixed(1)+"%"));
+  svg.appendChild(el("path",{class:"mline",d:"M"+pts.map(p=>p.join(" ")).join(" L ")}));
+  MARG.forEach((d,i)=>{
+    const[px,py]=pts[i], hl=d.s==="13-18 Abr";
+    svg.appendChild(el("circle",{class:"mdot"+(hl?" hl":""),cx:px,cy:py,r:hl?8:6}));
+    svg.appendChild(el("text",{class:"mval num",x:px,y:py-14,"text-anchor":"middle","font-size":hl?15:12.5,fill:hl?"var(--venta)":"var(--ink)"},d.m+"%"));
+    svg.appendChild(el("text",{class:"dimlab",x:px,y:H-mB+18,"text-anchor":"middle","font-size":11},d.s));
+  });
+})();
+
+/* Navigation */
+const track=document.getElementById("track");
+const slides=[...track.children];
+const N=slides.length;
+document.getElementById("tot").textContent=N;
+let idx=0;
+const dotsWrap=document.getElementById("dots");
+slides.forEach((_,i)=>{
+  const b=document.createElement("button");b.className="dot"+(i?"":" on");b.setAttribute("aria-label","Ir a slide "+(i+1));
+  b.addEventListener("click",()=>go(i));dotsWrap.appendChild(b);
+});
+const dots=[...dotsWrap.children];
+const prevBtn=document.getElementById("prev"), nextBtn=document.getElementById("next"), hint=document.getElementById("hint");
+function go(i){
+  idx=Math.max(0,Math.min(N-1,i));
+  track.style.transform=`translateX(${-idx*100}%)`;
+  dots.forEach((d,k)=>d.classList.toggle("on",k===idx));
+  document.getElementById("cur").textContent=idx+1;
+  prevBtn.disabled=idx===0; nextBtn.disabled=idx===N-1;
+  if(idx>0&&hint){hint.style.opacity=0;}
+}
+prevBtn.addEventListener("click",()=>go(idx-1));
+nextBtn.addEventListener("click",()=>go(idx+1));
+addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(idx+1);}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(idx-1);}
+  else if(e.key==="Home")go(0); else if(e.key==="End")go(N-1);
+});
+go(0);
+</script>
